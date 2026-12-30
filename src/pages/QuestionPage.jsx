@@ -1,4 +1,6 @@
 import { useState, useMemo } from "react";
+import { useParams, Navigate } from "react-router";
+import { quizzes } from "../data/quizzes";
 import { AnswerCard } from "../components/AnswerCard";
 
 // Fisher-Yates shuffle: returns a new array in random order (doesn't change the original)
@@ -11,7 +13,21 @@ function shuffle(array) {
     return result;
 }
 
-export function QuestionPage({ quiz }) {
+export function QuestionPage() {
+    // Read the :subject part of the URL, e.g. "general-knowledge"
+    const { subject } = useParams();
+    const quiz = quizzes.find((q) => q.image === subject);
+
+    // Unknown subject in the URL -> go back to the welcome page
+    if (!quiz) {
+        return <Navigate to="/" replace />;
+    }
+
+    // key={quiz.id} starts fresh (question 1, nothing selected) when the subject changes
+    return <QuizQuestions key={quiz.id} quiz={quiz} />;
+}
+
+function QuizQuestions({ quiz }) {
     const [questionIndex, setQuestionIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState(null);
 

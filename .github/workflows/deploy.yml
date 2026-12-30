@@ -27,6 +27,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      # GitHub Pages has no router: serve the app for unknown paths like /history
+      - run: cp dist/index.html dist/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

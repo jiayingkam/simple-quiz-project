@@ -1,17 +1,17 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router'
 import './App.css'
 import { WelcomePage } from './pages/WelcomePage'
 import { QuestionPage } from './pages/QuestionPage'
 
 function App() {
-  const [selectedSubject, setSelectedSubject] = useState(null);
-
   return (
-    <>
-      {selectedSubject === null 
-      ? <WelcomePage onSelect={setSelectedSubject}/> 
-      : <QuestionPage quiz={selectedSubject} />}
-    </>
+    // basename makes routes work under /simple-quiz-project/ on GitHub Pages
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route path="/" element={<WelcomePage />} />
+        <Route path="/:subject" element={<QuestionPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

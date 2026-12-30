@@ -1,7 +1,7 @@
 import { quizzes } from "../data/quizzes";
 import { SubjectCard } from "../components/SubjectCard";
 
-export function WelcomePage({ onSelect }) {
+export function WelcomePage() {
     return (
         <div className="flex items-start gap-16 max-w-5xl mx-auto px-8 py-20">
             <div className="flex-1">
@@ -22,7 +22,7 @@ export function WelcomePage({ onSelect }) {
                             key={quiz.id} 
                             categoryIcon={catIcon} 
                             category={cat} 
-                            onClick={() => onSelect(quiz)} 
+                            to={`/${quiz.image}`}
                         />
                     );
                 })}
